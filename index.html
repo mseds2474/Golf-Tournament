@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charity Golf Tournament</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <div class="logo">Charity Golf Classic</div>
+      <a href="#register" class="nav-cta">Register</a>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">Annual Charity Golf Tournament</p>
+      <h1>Play a round. Change a life.</h1>
+      <p class="lead">Join us for a day of golf, giving, sponsorships, raffles, and community impact.</p>
+      <div class="hero-actions">
+        <a href="#register" class="button primary">Register Your Foursome</a>
+        <a href="#sponsor" class="button secondary">Sponsor the Event</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="details grid-section">
+      <div>
+        <p class="eyebrow">Event Details</p>
+        <h2>Tournament Information</h2>
+        <p>Customize these details for your tournament before publishing.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><strong>Date</strong><span>Friday, September 12, 2026</span></div>
+        <div class="card"><strong>Location</strong><span>Your Golf Club, City, State</span></div>
+        <div class="card"><strong>Schedule</strong><span>8:00 AM Check-in · 9:00 AM Shotgun Start</span></div>
+        <div class="card"><strong>Format</strong><span>Scramble · Foursomes welcome</span></div>
+      </div>
+    </section>
+
+    <section id="sponsor" class="sponsor">
+      <p class="eyebrow">Sponsorships</p>
+      <h2>Support the Mission</h2>
+      <div class="tiers">
+        <div class="tier"><h3>Title Sponsor</h3><p>$5,000</p><span>Premier logo placement, foursome, dinner recognition.</span></div>
+        <div class="tier"><h3>Hole Sponsor</h3><p>$500</p><span>Signage at one hole and website recognition.</span></div>
+        <div class="tier"><h3>Prize Sponsor</h3><p>$250</p><span>Recognition during awards and raffle announcements.</span></div>
+      </div>
+    </section>
+
+    <section class="qr-section">
+      <div>
+        <p class="eyebrow">Share the Event</p>
+        <h2>QR Code</h2>
+        <p>Enter the live website URL after publishing. The QR code can be downloaded, printed, or sent out in emails and flyers.</p>
+        <label for="eventUrl">Event website URL</label>
+        <div class="qr-controls">
+          <input id="eventUrl" type="url" placeholder="https://your-event-site.com" />
+          <button id="generateQr" type="button">Generate QR</button>
+        </div>
+        <button id="downloadQr" type="button" class="text-button">Download QR Code</button>
+      </div>
+      <div id="qrcode" class="qr-box" aria-label="QR code preview"></div>
+    </section>
+
+    <section id="register" class="registration">
+      <p class="eyebrow">Register</p>
+      <h2>Player Registration</h2>
+      <form id="registrationForm">
+        <div class="form-grid">
+          <label>Contact Name<input required name="contactName" type="text" /></label>
+          <label>Email<input required name="email" type="email" /></label>
+          <label>Phone<input required name="phone" type="tel" /></label>
+          <label>Registration Type
+            <select required name="registrationType">
+              <option value="">Select one</option>
+              <option>Individual Golfer</option>
+              <option>Foursome</option>
+              <option>Sponsor</option>
+              <option>Donation Only</option>
+            </select>
+          </label>
+        </div>
+        <label>Player Names / Sponsor Notes<textarea name="notes" rows="4" placeholder="List player names, company name, or special requests"></textarea></label>
+
+        <div class="waiver-box">
+          <h3>Participant Waiver</h3>
+          <p>By participating, I acknowledge that golf and related event activities involve inherent risks. I voluntarily assume all risks of injury, property damage, illness, or loss connected with participation. I release the event organizers, charity, sponsors, venue, volunteers, and affiliates from claims arising from my participation, except where prohibited by law.</p>
+          <p>I also consent to the use of event photos or videos for charitable, promotional, or informational purposes.</p>
+        </div>
+
+        <label class="checkbox-row">
+          <input required name="waiverAccepted" type="checkbox" />
+          <span>I have read and acknowledge the waiver.</span>
+        </label>
+
+        <button type="submit" class="button primary">Submit Registration</button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Charity Golf Classic. Replace with your organization name.</p>
+  </footer>
+</body>
+</html>
